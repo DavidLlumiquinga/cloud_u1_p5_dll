@@ -21,8 +21,8 @@ resource "aws_security_group" "mi-sg-efs-taller14" {
 }
 
 #Reglas Entrada SG Instancias
-resource "aws-vpc_security_group_ingress_rule" "entrada_ssh_instancias" {
-  security_group_id=aws_security_group.mi-sg-efs-instancias.id
+resource "aws_vpc_security_group_ingress_rule" "entrada_ssh_instancias" {
+  security_group_id=aws_security_group.mi-sg-efs-instancias-taller14.id
   ip_protocol="tcp"
   from_port=22
   to_port=22
@@ -33,17 +33,17 @@ resource "aws-vpc_security_group_ingress_rule" "entrada_ssh_instancias" {
 #Reglas SG EFS
 
 resource "aws_vpc_security_group_egress_rule" "salida_efs" {
-  security_group_id = aws_security_group.mi-sg-efs-instancias.id
+  security_group_id = aws_security_group.mi-sg-efs-instancias-taller14.id
   ip_protocol = "tcp"
   from_port = 2049
   to_port = 2049
   #Defino el destino
-  referenced_security_group_id = aws_security_group.mi-sg-efs.id
+  referenced_security_group_id = aws_security_group.mi-sg-efs-taller14.id
 }
 
 #Salida de Internet all traficc
  resource "aws_vpc_security_group_ingress_rule" "salida_internet" {
-   security_group_id = aws_security_group.mi-sg-efs-instancias.id
+   security_group_id = aws_security_group.mi-sg-efs-instancias-taller14.id
    ip_protocol="-1"
    #Destino
    cidr_ipv4="0.0.0.0/0"
@@ -53,12 +53,12 @@ resource "aws_vpc_security_group_egress_rule" "salida_efs" {
 #Entrada
 #Regla entrada para el puerto 2049 
 resource "aws_vpc_security_group_ingress_rule" "entrada_efs" {
-  security_group_id = aws_security_group.mi-sg-efs.id
+  security_group_id = aws_security_group.mi-sg-efs-taller14.id
   ip_protocol = "tcp"
   from_port = 2049
   to_port = 2049
   #Origen
-  referenced_security_group_id = aws_security_group.mi-sg-efs-instancias.id
+  referenced_security_group_id = aws_security_group.mi-sg-efs-instancias-taller14.id
 }
 
 #no se requiere reglas de salida
